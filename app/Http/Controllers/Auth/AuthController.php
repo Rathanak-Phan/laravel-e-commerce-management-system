@@ -46,7 +46,21 @@ class AuthController extends Controller
 
     /** Create a new customer account. */
     public function register(Request $request): RedirectResponse {
-        
+        $validate = $request->validate([
+            'name' => 'required|string|max:60',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|string|min:8|confirmed'
+        ]);
+
+        $user = User::create([
+            'name' => $validate['name'],
+            'email' => $validate['email'],
+            'password' => Hash::make($validate['password'])
+        ]);
+
+        Auth::login($user);
+
+        $request->session()->regenerate();
         return redirect()->route('shop.index');
     }
 
