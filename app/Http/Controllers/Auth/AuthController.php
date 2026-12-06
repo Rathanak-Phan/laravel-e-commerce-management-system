@@ -1,0 +1,66 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    // ---------------------------------------------------------------- UI
+
+    /** Login page. */
+    public function showLoginForm(): View
+    {
+        return view('auth.login');
+    }
+
+    /** Registration page. */
+    public function showRegisterForm(): View
+    {
+        return view('auth.register');
+    }
+
+    /** Forgot-password page. */
+    public function showForgotPasswordForm(): View
+    {
+        return view('auth.forgot-password');
+    }
+
+    // ------------------------------------------------------------- Logic (placeholders)
+
+    /** Authenticate the user. */
+    public function login(Request $request): RedirectResponse {
+
+
+
+        return str_starts_with((string) $request->email, 'admin')
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('shop.index');
+    }
+
+    /** Create a new customer account. */
+    public function register(Request $request): RedirectResponse {
+        
+        return redirect()->route('shop.index');
+    }
+
+    /** Log the user out. */
+    public function logout(): RedirectResponse
+    {
+        // TODO: Auth::logout(), invalidate session.
+        return redirect()->route('login');
+    }
+
+    /** Email a password reset link. */
+    public function sendResetLink(): RedirectResponse
+    {
+        // TODO: send password reset email.
+        return back();
+    }
+}
