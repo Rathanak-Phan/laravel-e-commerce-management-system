@@ -47,7 +47,9 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->route('shop.index');
+        return Auth::user()->role === 'admin'
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('shop.index');
     }
 
     /** Create a new customer account. */
