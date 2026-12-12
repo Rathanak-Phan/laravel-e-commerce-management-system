@@ -10,9 +10,16 @@
 </div>
 <div class="bg-white rounded-xl border shadow-sm overflow-x-auto">
     <table class="w-full text-sm text-left">
-        <thead class="text-gray-500 border-b"><tr><th class="p-3">#</th><th>Name</th><th>Slug</th><th>Products</th><th class="text-right p-3">Actions</th></tr></thead>
+        <thead class="text-gray-500 border-b">
+            <tr>
+                <th class="p-3">#</th>
+                <th>Name</th>
+                <th>Products</th>
+                <th class="text-right p-3">Actions</th>
+            </tr>
+        </thead>
         <tbody>
-        @foreach (\App\Support\DemoData::categories() as $c)
+        @foreach ($categories as $c)
             <tr class="border-b">
                 <td class="p-3">{{ $c['id'] }}</td><td>{{ $c['name'] }}</td><td>{{ $c['slug'] }}</td><td>{{ $c['products'] }}</td>
                 <td class="p-3 text-right space-x-3">

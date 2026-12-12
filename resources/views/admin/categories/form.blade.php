@@ -13,10 +13,6 @@
         <input type="text" name="name" value="{{ $category['name'] ?? '' }}" required class="w-full border rounded px-3 py-2">
     </div>
     <div>
-        <label class="block text-sm mb-1">Slug</label>
-        <input type="text" name="slug" value="{{ $category['slug'] ?? '' }}" class="w-full border rounded px-3 py-2">
-    </div>
-    <div>
         <label class="block text-sm mb-1">Description</label>
         <textarea name="description" rows="3" class="w-full border rounded px-3 py-2"></textarea>
     </div>

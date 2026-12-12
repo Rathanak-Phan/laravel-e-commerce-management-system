@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Support\DemoData;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -14,7 +16,9 @@ class CategoryController extends Controller
     /** Categories list. */
     public function showCategories(): View
     {
-        return view('admin.categories.index');
+        $categories = Category::all();
+
+        return view('admin.categories.index', compact('categories'));
     }
 
     /** Create category form. */
@@ -34,8 +38,15 @@ class CategoryController extends Controller
     // ------------------------------------------------------------- Logic (placeholders)
 
     /** Validate and store a new category. */
-    public function createCategory(): RedirectResponse
+    public function createCategory(Request $request): RedirectResponse
     {
+        $validated = $request->validate([
+            'name' => 'required|string|max:50',
+            'description' => 'nullable|string'
+        ]);
+
+        Category::create($validated);
+
         return redirect()->route('admin.categories.index');
     }
 
