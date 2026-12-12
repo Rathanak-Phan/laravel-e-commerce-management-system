@@ -16,14 +16,17 @@
                 <a href="{{ route('notifications.index') }}" title="Notifications" class="relative inline-flex items-center gap-1"><x-icon name="bell" class="w-5 h-5"/> <span class="md:hidden">Notifications</span><span class="absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-red-500 text-white text-[11px] font-semibold leading-[18px] text-center ring-2 ring-white">2</span></a>
                 <a href="{{ route('wishlist.index') }}" title="Wishlist" class="relative inline-flex items-center gap-1 mr-1"><x-icon name="heart" class="w-5 h-5"/> <span>Wishlist</span><span class="absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-pink-500 text-white text-[11px] font-semibold leading-[18px] text-center ring-2 ring-white">4</span></a>
                 <a href="{{ route('cart.index') }}" title="Cart" class="relative inline-flex items-center gap-1 mr-2"><x-icon name="cart" class="w-5 h-5"/> <span>Cart</span><span class="absolute -top-2 -right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[11px] font-semibold leading-[18px] text-center ring-2 ring-white">3</span></a>
-                <a href="{{ route('account.index') }}" class="inline-flex items-center gap-1"><x-icon name="user" class="w-5 h-5"/>
-                    @auth
+                @auth
+                    <a href="{{ route('account.index') }}" class="inline-flex items-center gap-1"><x-icon name="user" class="w-5 h-5"/>
                         <span>{{ Auth::user()->name }}</span>
-                    @else
-                        <span>Account</span>
-                    @endauth
-                </a>
-                <a href="{{ route('login') }}" class="px-4 py-1.5 rounded-full bg-brand-600 text-white hover:bg-brand-700 hover:text-white">Login</a>
+                    </a>
+                @else
+                        {{-- <span>Account</span> --}}
+                @endauth
+
+                @guest
+                    <a href="{{ route('login') }}" class="px-4 py-1.5 rounded-full bg-brand-600 text-white hover:bg-brand-700 hover:text-white">Login</a>
+                @endguest
             </nav>
         </div>
     </header>

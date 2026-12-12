@@ -36,12 +36,18 @@ class AuthController extends Controller
 
     /** Authenticate the user. */
     public function login(Request $request): RedirectResponse {
+        $validated = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|min:8|string'
+        ]);
 
+        if (!Auth::attempt($validated)) {
+            return back()->withErrors('Invalid email or password');
+        }
 
+        $request->session()->regenerate();
 
-        return str_starts_with((string) $request->email, 'admin')
-            ? redirect()->route('admin.dashboard')
-            : redirect()->route('shop.index');
+        return redirect()->route('shop.index');
     }
 
     /** Create a new customer account. */
@@ -68,6 +74,8 @@ class AuthController extends Controller
     public function logout(): RedirectResponse
     {
         // TODO: Auth::logout(), invalidate session.
+        Auth::logout();
+
         return redirect()->route('login');
     }
 
